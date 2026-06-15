@@ -1,0 +1,77 @@
+experiment:
+  name: hfb320_paper_reproduction
+  aircraft: HFB-320
+  maneuver: elevator_3_2_1_1_plus_pulse
+
+data:
+  input_path: data/hfb320_1_10_withHeader.asc
+  processed_dir: data/processed/paper_reproduction_hfb320
+
+dynamics:
+  physical_constants:
+    mass: 7472.0
+    pitch_inertia: 22847.0
+    reference_area: 30.097
+    reference_chord: 0.6075
+    thrust_tilt_angle: 0.0524
+    thrust_moment_arm: -0.1603
+    gravity: 9.80665
+    air_density: 0.7920
+    reference_speed: 104.67
+  aerodynamic_derivatives:
+    cd0: 0.1225
+    cd_alpha: 0.3249
+    cd_v: -0.0648
+    cl0: -0.0685
+    cl_alpha: 4.2573
+    cl_v: 0.1324
+    cm0: 0.0977
+    cm_alpha: -0.9656
+    cm_delta_e: -1.5497
+    cm_q: -37.3351
+    cm_v: 0.0174
+
+preprocessing:
+  normalization: zscore
+  apply_lowpass_filter: false
+  feature_columns:
+    - DELV
+    - PDYN
+    - THRUST
+    - TASCG
+    - ALFCG
+    - THE
+    - Q
+    - QDOT
+    - AXCG
+    - AZCG
+    - AYCG
+
+identification_dataset:
+  control_columns:
+    - DELV
+    - PDYN
+    - THRUST
+  observation_columns:
+    - TASCG
+    - ALFCG
+    - Q
+    - AXCG
+    - AZCG
+    - THE
+  state_columns:
+    - u
+    - w
+    - q
+    - theta
+  # The paper defines the augmented state as [x, c1, c2, c].
+  coefficient_names:
+    - CA1
+    - CN1
+    - CM1
+    - CA2
+    - CN2
+    - CM2
+    - CA
+    - CN
+    - CM
